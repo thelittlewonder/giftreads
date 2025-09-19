@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Giftreads",
+  "version": "1.0",
+  "description": "Find out gifting ideas based on your friend's Goodreads shelves.",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.goodreads.com/*"
+      ],
+      "js": [
+        "detectUser.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.goodreads.com/*"
+  ],
+  "icons": {
+    "128": "assets/icon128.png"
+  }
+}

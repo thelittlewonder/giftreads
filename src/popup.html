@@ -1,0 +1,342 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>GR Gift Bridge</title>
+  <style>
+    body {
+      min-width: 360px;
+      padding: 12px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    label {
+      display: block;
+      margin: 8px 0 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    button {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 0;
+      cursor: pointer;
+    }
+
+    button[disabled] {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    a {
+      color: #382110;
+      text-decoration: underline;
+    }
+
+    .small {
+      font-size: 11px;
+    }
+
+    .muted {
+      color: #666;
+      font-size: 12px;
+    }
+
+    .ok {
+      color: #0a7f3f;
+    }
+
+    .err {
+      color: #b00020;
+    }
+
+    /* Tabs */
+    /* Tab container */
+    .tabs {
+      display: flex;
+      margin-bottom: 8px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      text-align: center;
+      padding: 8px 0;
+      font-size: 14px;
+      font-weight: 500;
+      background: none;
+      border: none;
+      border-radius: 0;
+      border-bottom: 2px solid #ddd;
+      /* inactive tabs get gray underline */
+      color: #666;
+      cursor: pointer;
+      transition: color 0.2s ease, border-bottom-color 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: #382110;
+      border-bottom-color: #c4a484;
+    }
+
+    .tab-btn.active {
+      color: #382110;
+      border-bottom: 3px solid #382110;
+      /* active tab underline replaces gray */
+      font-weight: 600;
+    }
+
+
+    .tab {
+      display: none;
+    }
+
+    .tab.active {
+      display: block;
+    }
+
+    /* Inline input+button */
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .input-row input {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .input-row button {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+
+    /* Loader */
+    progress {
+      width: 100%;
+      margin-top: 8px;
+      display: none;
+      accent-color: #382110;
+    }
+
+    /* Welcome card (Your books) */
+    #welcome {
+      margin-top: 10px;
+    }
+
+    .welcome-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: #f4f1ea;
+      border: 1px solid #e0ddd5;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .welcome-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: #382110;
+      line-height: 1.35;
+    }
+
+    .welcome-meta {
+      font-size: 12px;
+      color: #6b5b4b;
+    }
+
+    .view-btn {
+      align-self: flex-start;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      background: #382110;
+      color: #fff;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .view-btn:hover {
+      background: #5a3d24;
+    }
+
+    /* Lists (Your books) */
+    #results,
+    #giftResults {
+      margin-top: 10px;
+      display: none;
+    }
+
+    #listWrap {
+      max-height: 260px;
+      overflow: auto;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    #bookList {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    #bookList li {
+      margin: 6px 0;
+      line-height: 1.35;
+    }
+
+    #bookList li strong {
+      font-weight: 600;
+    }
+
+    /* Gift card + link toggle */
+    .card {
+      padding: 12px;
+      border-radius: 12px;
+      background: #f4f1ea;
+      border: 1px solid #e0ddd5;
+    }
+
+    .card-header {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #382110;
+    }
+
+    .list-reset {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .list-reset li {
+      margin: 6px 0;
+      line-height: 1.35;
+    }
+
+    .list-reset li strong {
+      font-weight: 600;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #382110;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .link-row {
+      margin-top: 10px;
+    }
+
+    .hide {
+      display: none !important;
+    }
+
+    /* Make friend's full to-read list match "Your books" box styling */
+    #giftAllWrap {
+      max-height: 260px;
+      overflow: auto;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    /* Match list spacing/weight to your books */
+    #giftAllToRead {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    #giftAllToRead li {
+      margin: 6px 0;
+      line-height: 1.35;
+    }
+
+    #giftAllToRead li strong {
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="tabs" id="tabsBar">
+    <button id="tabGift" class="tab-btn">Gift a book</button>
+    <button id="tabMine" class="tab-btn active">Your books</button>
+  </div>
+
+  <!-- Tab: Your books -->
+  <div id="tabMineView" class="tab active">
+    <label for="userId">Enter your Goodreads ID</label>
+    <div class="input-row">
+      <input id="userId" type="text" placeholder="e.g., 1234567-yourname" />
+      <button id="fetchBtn" title="Load books">Get books</button>
+    </div>
+    <div id="detectedHint" style="display:none; font-size:12px; margin-top:12px; color:#382110; opacity: 0.5;">
+      Seems like you’re logged in already —
+      <span id="detectedHintLink" style="font-weight:600; cursor:pointer;">Use</span>
+    </div>
+
+    <div id="welcome"></div>
+
+    <progress id="prog" value="0" max="100"></progress>
+    <p id="status" class="muted"></p>
+
+    <div id="results">
+      <div id="listWrap">
+        <ol id="bookList"></ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab: Gift a book -->
+  <div id="tabGiftView" class="tab">
+    <div id="giftIntro" class="muted">
+      Want to find a book that you’ve read that they want to on
+      <a href="https://www.goodreads.com" target="_blank" rel="noopener noreferrer">Goodreads</a>?
+    </div>
+    <div id="giftContext" class="small muted" style="margin-top:4px;"></div>
+
+    <div class="input-row" style="margin-top:8px;">
+      <button id="giftFindBtn" title="Find matches">Find me a book</button>
+    </div>
+
+    <progress id="giftProg" value="0" max="100"></progress>
+    <p id="giftStatus" class="muted"></p>
+
+    <div id="giftResults">
+      <!-- Matches container (single card) -->
+      <div id="giftMatchesSec" class="hide">
+        <div id="giftMatchesWrap"></div>
+      </div>
+
+      <!-- Toggle + full to-read (collapsed by default) -->
+      <div class="link-row">
+        <button id="toggleAllBtn" class="link-btn" style="display:none;">Show all to-read</button>
+      </div>
+
+      <div id="giftAllSec" class="hide" style="margin-top:8px;">
+        <div id="giftAllWrap">
+          <ol id="giftAllToRead" class="list-reset"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
