@@ -7,7 +7,7 @@ A lightweight Chrome extension that helps you discover books you’ve read that 
 ## 📥 Installation
 
 1. Download the latest release ZIP:  
-   👉 [**Releases Page**](https://github.com/<your-username>/<your-repo>/releases)
+   👉 [**Releases Page**](https://github.com/thelittlewonder/giftreads/archive/refs/tags/v1.zip)
 
 2. Extract the ZIP file to a folder.  
 
