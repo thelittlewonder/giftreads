@@ -2,12 +2,13 @@
 
 A lightweight Chrome extension that helps you discover books you’ve read that your friends *want to read* on Goodreads — perfect for smarter gifting.
 
+![Demo](https://github.com/thelittlewonder/giftreads/blob/main/dist/demo.gif?raw=true)
+
 ---
 
 ## 📥 Installation
 
-1. Download the latest release ZIP:  
-   👉 [**Releases Page**](https://github.com/thelittlewonder/giftreads/archive/refs/tags/v1.zip)
+1. 👉 [Download the extension](https://github.com/thelittlewonder/giftreads/raw/refs/heads/main/dist/giftreads-v1.zip)
 
 2. Extract the ZIP file to a folder.  
 
